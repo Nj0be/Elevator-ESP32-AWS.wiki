@@ -1,4 +1,4 @@
-# Scopo del progetto
+## Scopo del progetto
 
 **Elevator-ESP32-AWS** è un progetto che simula il funzionamento di un ascensore "smart", connesso al cloud e in grado di comunicare il proprio stato in tempo reale. L'obiettivo è riprodurre un ciclo completo di interazione tra hardware fisico e servizi serverless, mettendo in evidenza i principi chiave dell’Internet of Things (IoT), come la raccolta dati, l’elaborazione remota e la comunicazione bidirezionale.
 
