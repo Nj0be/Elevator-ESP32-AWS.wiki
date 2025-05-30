@@ -34,5 +34,7 @@ I componenti hardware sono stati collegati come segue:
   - Consentono di scegliere il piano desiderato.  
   - Attivi solo quando l'ascensore è fermo per garantire la sicurezza e la coerenza del sistema.
 
+## Scalabilità e Possibilità di Espansione
+
 Questo sistema è stato progettato con un'architettura modulare e facilmente scalabile, rendendo possibile l'implementazione di ulteriori piani o l'integrazione di nuove funzionalità senza richiedere modifiche significative alla struttura esistente. Ad esempio, potrebbe essere ampliato con sensori di posizione per determinare con maggiore precisione il piano corrente o con ulteriori dispositivi di controllo e monitoraggio.
 
