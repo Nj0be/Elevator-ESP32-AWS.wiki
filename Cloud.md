@@ -26,7 +26,7 @@ Viene usata per memorizzare lo stato degli ascensori in ordine cronologico, perm
 ---
 
 ### SaveElevatorState Lambda  
-#### Risponde alla regola  
+#### Regola di instradamento messaggi a cui risponde  
 GetLastElevatorState  
 
 #### Ruolo e Policy di autorizzazione  
@@ -37,7 +37,7 @@ GetLastElevatorState
 Questa funzione riceve dal payload i campi obbligatori `device_id`, `current_floor` e `selected_floor`. Li valida tutti, crea un item aggiungendo un campo `timestamp` con l’ora UTC corrente, e lo salva nella tabella DynamoDB **ElevatorState**. Se uno dei campi manca, solleva un’eccezione. Restituisce un messaggio di conferma in JSON.
 
 ### SendLastElevatorState Lambda
-#### Risponde alla regola  
+#### Regola di instradamento messaggi a cui risponde 
 SaveElevatorState 
 
 #### Ruolo e Policy di autorizzazione  
