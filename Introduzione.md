@@ -17,5 +17,6 @@ In base al confronto tra il **piano corrente** e il **piano selezionato**, l’a
 Durante la transizione, l’ascensore aggiorna il proprio piano attuale passo dopo passo fino a raggiungere quello selezionato, momento in cui torna allo stato **Idle**.
 
 Questo schema semplice ma efficace permette di modellare il comportamento tipico di un ascensore reale, mantenendo un controllo chiaro sullo stato operativo e facilitando l'integrazione con servizi cloud per il tracciamento e il comando remoto.
-
-![Diagramma_macchina_a_stati](https://github.com/user-attachments/assets/e453028f-0c46-4d29-b75f-351ad67d068a)
+<p align="center">
+ <img src="https://github.com/user-attachments/assets/e453028f-0c46-4d29-b75f-351ad67d068a" alt="State Machine Diagram"/>
+</p>
