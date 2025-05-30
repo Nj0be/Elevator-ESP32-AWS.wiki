@@ -1,1 +1,1 @@
-Welcome to the Elevator-ESP32-AWS wiki!
+Benvenuto alla wiki del progetto Elevator-ESP32-AWS!
