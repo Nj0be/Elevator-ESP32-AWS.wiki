@@ -27,8 +27,7 @@ L'intero flusso di comunicazione tra l'ESP32 e l'infrastruttura AWS si articola 
 
 1. **Richiesta dello stato precedente**
 
-   In fase di avvio, l'ESP32 richiedere il proprio ultimo stato.  
-   Per farlo, pubblica un messaggio su un topic specifico, includendo nel payload il proprio `device_id`.
+   In fase di avvio, l'ESP32 richiedere il proprio ultimo stato. Per farlo, pubblica un messaggio su un topic specifico, includendo nel payload il proprio `device_id`.
 
 2. **Recupero dello stato più recente**
 
@@ -40,8 +39,7 @@ L'intero flusso di comunicazione tra l'ESP32 e l'infrastruttura AWS si articola 
 
 4. **Elaborazione e salvataggio del dato**
 
-   Il messaggio pubblicato viene intercettato dalla regola MQTT `SendElevatorState`, che attiva la funzione Lambda `SaveElevatorState`.  
-   che salva i dati su DynamoDB.
+   Il messaggio pubblicato viene intercettato dalla regola MQTT `SendElevatorState`, che attiva la funzione Lambda `SaveElevatorState` che salva i dati su DynamoDB.
 
 5. **Invio della risposta al dispositivo**
 
