@@ -1,5 +1,3 @@
-## Elevator IoT Message Routing
-
 ### Regole di instradamento messaggi
 Si è utilizzato AWS IoT Core per creare due regole per l’instradamento dei messaggi:  
 - **GetLastElevatorState**  
