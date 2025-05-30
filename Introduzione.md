@@ -2,7 +2,7 @@
 
 Il cuore del sistema è una scheda **ESP32**, che rappresenta il controllore dell’ascensore. Essa riceve input da pulsanti fisici, aggiorna lo stato dell'ascensore e interagisce con AWS per inviare e ricevere dati relativi alla posizione corrente e al piano selezionato.
 
-# State Machine
+## State Machine
 
 Il comportamento dell’ascensore è gestito da una **macchina a stati finiti (FSM)** che regola il flusso logico delle operazioni. La FSM parte e termina sempre dallo stato **Idle**, ovvero lo stato in cui l’ascensore è fermo, pronto a ricevere un nuovo comando.
 
