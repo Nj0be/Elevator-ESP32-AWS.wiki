@@ -66,6 +66,36 @@ static const char AWS_CERT_PRIVATE[] PROGMEM = R"KEY(
 
 Appena acceso, l'ESP32 si andrà a collegare al WiFi e ad AWS, richiedendo l'ultima configurazione:
 ```c
+void publishMessage() {
+    JsonDocument doc;
+    doc["device_id"] = "esp32";
+    doc["current_floor"] = elevator.getCurrentFloor();
+    doc["selected_floor"] = elevator.getSelectedFloor();
+    char jsonBuffer[512];
+    serializeJson(doc, jsonBuffer); // print to client
+
+    client.publish(DATA_PUBLISH_TOPIC, jsonBuffer);
+}
+
+void requestInitialConfig() {
+    JsonDocument doc;
+    doc["topic"] = "elevator/esp32/sub";
+    char jsonBuffer[512];
+    serializeJson(doc, jsonBuffer); // print to client
+
+    client.publish(BOOT_PUBLISH_TOPIC, jsonBuffer);
+}
+
+void messageHandler(String &topic, String &payload) {
+    Serial.println("incoming: " + topic + " - " + payload);
+
+    JsonDocument doc;
+    deserializeJson(doc, payload);
+    unsigned int current_floor = doc["current_floor"];
+    unsigned int selected_floor = doc["selected_floor"];
+    elevator.start(current_floor, selected_floor);
+}
+
 void connectAWS() {
     WiFi.mode(WIFI_STA);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
