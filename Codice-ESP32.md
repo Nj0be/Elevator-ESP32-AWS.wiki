@@ -7,6 +7,7 @@ Dato lo scopo didattico del progetto, abbiamo scelto di utilizzare il framework 
 Successivamente abbiamo scelto l'ambiente di sviluppo, tra cui spiccano due principali scelte:
 * Arudino IDE, un software gratuito e open-source che permette di scrivere, compilare e caricare codice per le schede Arduino. È l'ambiente di sviluppo ufficiale per le schede Arduino e si basa su un editor di testo, un compilatore, un caricatore e altre funzionalità utili per la programmazione. 
 * Platformio, un plugin open source di VS Code per lo sviluppo embedded. Consente di programmare utilizzando tutti e tre i principali framework, ovvero Arduino, ESP-IDF e MicroPython. In sostanza, è un ambiente di sviluppo integrato alternativo all'IDE di Arduino.
+
 Nonostante la scelta di utilizzare il framework di Arduino, ci siamo affidati a Platformio data la sua semplicità e immediatezza.
 
 Infine l'ultima scelta è stata quella delle librerie. Infatti, come accennavo prima, è stato necessario utilizzare 2 librerie:
