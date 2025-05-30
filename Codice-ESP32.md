@@ -52,7 +52,7 @@ La combinazione di queste librerie consente di integrare una comunicazione robus
 
 ---
 
-## **Descrizione del Progetto**
+## **Descrizione del Codice**
 
 L'**ESP32** gestisce un ascensore e invia il relativo stato al cloud tramite AWS IoT.
 
@@ -79,7 +79,7 @@ Elevator elevator(4);
 #define LED_4 9
 ```
 
-Le credenziali Wi-Fi e AWS sono memorizzate in un file separato secrets.h:
+Le credenziali Wi-Fi e AWS sono memorizzate in un file separato "secrets.h":
 ```cpp
 #define THINGNAME "NomeOggetto"
 
