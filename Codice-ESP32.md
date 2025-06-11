@@ -13,7 +13,7 @@ Le schede della Espressif possono essere programmate utilizzando due framework p
   - Un'architettura semplice e intuitiva.
   - Una vasta gamma di librerie di terze parti che facilitano l'implementazione di funzioni avanzate come la gestione di sensori, il parsing di file JSON e la comunicazione tramite MQTT.
 
-Per il progetto, abbiamo selezionato il framework **Arduino** per garantire una curva di apprendimento più rapida e un ambiente di sviluppo facilmente accessibile per scopi educativi.
+Per il progetto, abbiamo selezionato il framework **Arduino** per garantire una curva di apprendimento più rapida e un ambiente di sviluppo facilmente accessibile per scopi didattici.
 
 ---
 
@@ -58,7 +58,7 @@ L'**ESP32** gestisce un ascensore e invia il relativo stato al cloud tramite AWS
 
 ### **Definizione delle Risorse**
 
-Nel file principale definiamo i parametri principali:
+Nel file principale andiamo a definire la luminosità dei led, instanziamo i client WiFi, client MQTT e Elevator ed infine andiamo a definire i pin per bottoni e led:
 ```cpp
 #define CURRENT_FLOOR_BRIGHTNESS 255
 #define SELECTED_FLOOR_BRIGHTNESS 40
@@ -158,6 +158,19 @@ void requestInitialConfig() {
     char jsonBuffer[512];
     serializeJson(doc, jsonBuffer);
     client.publish(BOOT_PUBLISH_TOPIC, jsonBuffer);
+}
+```
+
+Ricezione della configurazione iniziale e avvio dell'elevator:
+```cpp
+void messageHandler(String &topic, String &payload) {
+    Serial.println("incoming: " + topic + " - " + payload);
+
+    JsonDocument doc;
+    deserializeJson(doc, payload);
+    unsigned int current_floor = doc["current_floor"];
+    unsigned int selected_floor = doc["selected_floor"];
+    elevator.start(current_floor, selected_floor);
 }
 ```
 
